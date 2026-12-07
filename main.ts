@@ -4,13 +4,14 @@
 // anchor, and a quotable sign — the punchline lands in the final clause.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Mechanism (one idea only, fleet lesson 105): bread hyperinflation.
-// A loaf priced at a full day's wage makes the crisis a price shock
-// anyone can feel; the single loaf on the shelf makes it a photograph;
-// the sign's "Limit 1 — per lifetime" is the twist that turns a
-// rationing notice into the punchline. No second joke, no abstraction.
+// Mechanism (one idea only, fleet lesson 105): eggs on credit.
+// A dozen eggs at $47 makes the crisis a price shock anyone can
+// feel; the checkout offering a payment plan makes it a photograph;
+// the cashier's "Would you like to finance the eggs?" is the twist
+// that turns a grocery run into the punchline. New mechanism, not a
+// reword of v1's bread-rationing line. No second joke, no abstraction.
 const ENTRY =
-  "In 2027 a loaf costs a day's wage, the shelf holds one, and the sign reads: 'Limit 1 — per lifetime.'";
+  "In 2027 a dozen eggs costs $47, the checkout asks for a payment plan, and the cashier says: 'Would you like to finance the eggs?'";
 
 function verifyDossier(text: string): void {
   // Dossier self-gate: the line must read as a 2027 crisis forecast
@@ -18,9 +19,9 @@ function verifyDossier(text: string): void {
   // 1, 2 and 4 in order — before it is allowed to ship.
   const checks = [
     ["names 2027", text.includes("2027")],
-    ["photographable scene", /shelf|loaf/.test(text)],
-    ["price anchor", /wage/.test(text)],
-    ["quotable line", /Limit 1/.test(text)],
+    ["photographable scene", /eggs|checkout/.test(text)],
+    ["price anchor", /\$47/.test(text)],
+    ["quotable line", /finance the eggs/.test(text)],
     ["one line, <=140 chars", text.length >= 1 && text.length <= 140],
   ] as const;
   for (const [name, ok] of checks) {
@@ -35,7 +36,7 @@ function verifyEntry(text: string): void {
   }
   // The forecast must name 2027 and the crisis scene it pictures.
   if (!text.includes("2027")) throw new Error("entry must name 2027");
-  if (!/loaf|shelf|sign/.test(text)) {
+  if (!/eggs|checkout|finance/.test(text)) {
     throw new Error("entry must carry a concrete, photographable scene");
   }
 }
